@@ -31,6 +31,10 @@ body { background: var(--bg); color: var(--text); line-height: 1.6; }
   .btn, .card { transition: none; transform: none !important; }
 }
 
+@keyframes slide-in { from { transform: translateX(-100%); } to { transform: none; } }
+.drawer { animation: slide-in .2s ease-out; }
+@media (prefers-reduced-motion: reduce) { .drawer { animation: none; } }
+
 /* Resume (A4) */
 .resume-bg { background: #e5e5e5; min-height: 100vh; padding: 24px 12px; }
 .sheet { width: 210mm; max-width: 100%; min-height: 297mm; margin: 0 auto; padding: 16mm 17mm; background: #fff; color: #000;

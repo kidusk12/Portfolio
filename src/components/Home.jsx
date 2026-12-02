@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
-import { FiMoon, FiSun, FiExternalLink } from "react-icons/fi";
+import { FiMoon, FiSun, FiExternalLink, FiMenu, FiX } from "react-icons/fi";
 import { person, nav, projects, skills, experience, about, hobbiesIntro, hobbies } from "../data";
 
 function Reveal({ children, className = "" }) {
@@ -120,6 +120,13 @@ function ContactForm() {
 
 export default function Home({ theme, toggle }) {
   const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
+  useEffect(() => {
+  if (!menu) return;
+  const onKey = (e) => e.key === "Escape" && setMenu(false);
+  window.addEventListener("keydown", onKey);
+  return () => window.removeEventListener("keydown", onKey);
+}, [menu]);
   const featured = projects.filter((p) => p.featured);
   const small = projects.filter((p) => !p.featured);
   return (
@@ -128,28 +135,50 @@ export default function Home({ theme, toggle }) {
         style={{ background: "var(--accent)", color: "var(--accent-ink)" }}>Skip to content</a>
 
       <header className="sticky top-0 z-40 border-b border-line bg-bg">
-        <nav className="mx-auto flex h-14 max-w-[1100px] items-center justify-between gap-4 px-5" aria-label="Main">
-          <a href="#top" aria-label="Back to top" className="flex items-center gap-2">
-            <Media src={person.photo} alt="" className="h-9 w-9 rounded-full object-cover"
-              fallback={<span className="font-mono text-sm font-medium text-gold">KK</span>} />
-            <span className="hidden text-sm font-semibold sm:inline">Kidus</span>
-          </a>
-          <ul className="flex flex-1 items-center gap-5 overflow-x-auto text-sm text-muted md:justify-end">
-            {nav.map((l) => (
-              <li key={l.label} className="shrink-0"><a className="transition-colors hover:text-gold" href={l.href}>{l.label}</a></li>
-            ))}
-          </ul>
-          <button onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} className="btn btn-ghost !px-3 !py-2">
-            {theme === "dark" ? <FiSun /> : <FiMoon />}
-          </button>
-        </nav>
-      </header>
+  <nav className="mx-auto flex h-14 max-w-[1100px] items-center justify-between gap-4 px-5" aria-label="Main">
+    <div className="flex items-center gap-3">
+      <button type="button" onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu} aria-controls="side-menu" className="btn btn-ghost !px-3 !py-2">
+        <FiMenu aria-hidden="true" />
+      </button>
+      <a href="#top" aria-label="Back to top" className="flex items-center gap-2">
+        <Media src={person.photo} alt="" className="h-9 w-9 rounded-full object-cover"
+          fallback={<span className="font-mono text-sm font-medium text-gold">KK</span>} />
+        <span className="hidden text-sm font-semibold sm:inline">Kidus</span>
+      </a>
+    </div>
+    <button onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} className="btn btn-ghost !px-3 !py-2">
+      {theme === "dark" ? <FiSun /> : <FiMoon />}
+    </button>
+  </nav>
+</header>
+
+{menu && (
+  <div className="fixed inset-0 z-50">
+    <div className="absolute inset-0" style={{ background: "rgba(0,0,0,.55)" }} onClick={() => setMenu(false)} aria-hidden="true" />
+    <aside id="side-menu" aria-label="Site menu" className="drawer absolute left-0 top-0 flex h-full w-72 max-w-[85%] flex-col border-r border-line p-5" style={{ background: "var(--surface)" }}>
+      <div className="mb-6 flex items-center justify-between">
+        <span className="font-mono text-sm text-gold">Menu</span>
+        <button type="button" autoFocus onClick={() => setMenu(false)} aria-label="Close menu" className="btn btn-ghost !px-3 !py-2">
+          <FiX aria-hidden="true" />
+        </button>
+      </div>
+      <ul className="space-y-1">
+        {nav.map((l) => (
+          <li key={l.label}>
+            <a href={l.href} onClick={() => setMenu(false)} className="block rounded-lg px-3 py-3 text-base transition-colors hover:bg-bg hover:text-gold">
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+)}
 
       <main id="main">
         {/* HERO */}
         <section id="top" className="mx-auto grid max-w-[1100px] items-center gap-10 px-5 py-20 md:grid-cols-[1fr_auto] md:py-28">
           <div>
-            <p className="mb-3 text-2xl text-gold">{person.greeting}</p>
             <h1 className="text-4xl font-bold tracking-tight md:text-6xl">{person.name}</h1>
             <p className="mt-5 max-w-xl text-lg text-muted">{person.headline}</p>
             <p className="mt-4 flex items-center gap-2 text-sm">

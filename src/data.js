@@ -2,10 +2,11 @@
 import { SiReact, SiExpress, SiNodedotjs, SiJavascript, SiTailwindcss, SiPython,
   SiPostgresql, SiPrisma, SiFlutter, SiGithub, SiJest } from "react-icons/si";
 
+  import { FiLayers } from "react-icons/fi";
+
 export const person = {
   name: "Kidus Kidanewold",
-  greeting: "ሰላም",
-  headline: "CS student building reliable backend systems and full-stack products in Addis Ababa",
+  headline: "Building reliable backend systems and full-stack products, with a focus on system design and architecture",
   availability: "Open to internships and junior roles",
   email: "kidakidanwoled@gmail.com",
   formKey: "725d0c12-2f94-4987-bed4-1d318b22c568",
@@ -92,12 +93,13 @@ export const skills = [
   { name: "PostgreSQL", icon: SiPostgresql }, { name: "Prisma", icon: SiPrisma },
   { name: "Dart/Flutter", icon: SiFlutter }, { name: "GitHub", icon: SiGithub },
   { name: "Testing", icon: SiJest },
+  { name: "System Design & Architecture", icon: FiLayers },
 ];
 
 export const experience = [
-  { title: "BSc Computer Science (3rd year)", place: "American College of Technology, Addis Ababa", note: "Expected graduation: June 2028" },
-  { title: "Summer Camp, Development track", place: "INSA Cyber Talent Center", note: "Ethio-Airbnb was built as part of this program." },
-  { title: "Leadership", place: "Betel St. Michael Church, Addis Ababa, Ethiopia", note: "" },
+  { title: "BSc Computer Science (3rd year)", place: "American College of Technology, Addis Ababa", note: "" },
+  { title: "INSA Cyber Talent Center", place: "Summer Camp, Development track", note: "" },
+  { title: "Leadership", place: "In project teams and works", note: "" },
 ];
 
 export const about = "I'm a third-year Computer Science student at American College of Technology in Addis Ababa. Backend is my strongest area, but I enjoy building full products from database to screen. I learn by building, and I want to understand how things work instead of copying solutions. I have led two teams of five, keeping work organised with sprints, branches and pull requests. I like building for the Ethiopian context: Amharic interfaces, the Ethiopian calendar and birr. I also write stories in my free time.";
