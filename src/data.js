@@ -140,29 +140,28 @@ She stands still in the middle of it.` },
 
 // Résumé page content (plain text, ATS-safe)
 export const resume = {
-  summary: "Third-year Computer Science student with a backend focus, experienced in leading teams of five to build and deploy full-stack web and mobile products with Node.js, PostgreSQL and React. Open to internships and junior roles.",
-  skills: "React, Express, Node.js, JavaScript, Tailwind CSS, Python, PostgreSQL, Prisma, Dart/Flutter, GitHub, Testing",
+  summary: "Backend-focused developer who has led two five-person teams to ship deployed products with Node.js, Express and PostgreSQL APIs, React web apps and a Flutter mobile app. Responsible for the database schema, the API contract, API integration and unit testing on both team projects. Looking for junior remote or freelance work; open to internships.",
+  skills: "Backend: Node.js, Express, PostgreSQL, Prisma | Frontend: React, JavaScript, Tailwind CSS | Mobile: Dart/Flutter | Other: Python, Testing (Jest), GitHub, System Design & Architecture",
   projects: [
-    { name: "Berhan Stock, Multi-Branch Stock Management", role: "Team Lead, Backend Developer (team of 5)", link: "berhanstock.netlify.app · github.com/kidusk12/Stock",
+    { name: "Berhan Stock, Multi-Branch Stock Management", role: "Team Lead, Backend Developer (team of 5)", link: "berhanstock.netlify.app | github.com/kidusk12/Stock",
       bullets: [
-        "Led a 5-person team building a multi-branch stock system with a Node.js, Express, Prisma and PostgreSQL backend and a React frontend; designed the database and the stock engine.",
-        "Implemented server-enforced access control for 4 roles, an append-only audit log, and a transaction-safe stock engine that prevented overselling in concurrent-sale testing.",
+        "Led a 5-person team building a stock system for multi-branch businesses with Node.js, Express, Prisma, PostgreSQL and React, with 4 server-enforced roles and an append-only audit log.",
+        "Designed the database schema and the API contract, and built the transaction-safe stock engine that prevented overselling in concurrent-sale testing.",
+        "Handled API integration with the React frontend and wrote Jest unit tests (33 commits).",
       ] },
-    { name: "Ethio-Airbnb", role: "Team Lead, Backend Developer (team of 5)", link: "ethio-airbnb-delta.vercel.app · github.com/kidusk12/Ethio-Airbnb",
+    { name: "Ethio-Airbnb", role: "Team Lead, Backend Developer (team of 5)", link: "ethio-airbnb-delta.vercel.app | github.com/kidusk12/Ethio-Airbnb",
       bullets: [
-        "Led a 5-person team building a rental platform with a React web app, a Flutter mobile app and a shared Node.js, Express and PostgreSQL API, using sprint-based Agile in Jira and reviewed pull requests.",
-        "Developed backend features for listings, search and filters, bookings with double-booking prevention, and JWT authentication.",
+        "Led a 5-person team building a rental platform with a React web app, a Flutter mobile app and one shared Node.js, Express and PostgreSQL API, using sprint-based Agile in Jira and reviewed pull requests.",
+        "Decided the database schema and the API contract that both apps build against; built backend features for JWT authentication, listings, search and bookings with double-booking prevention.",
+        "Handled API integration and unit testing across the backend.",
       ] },
     { name: "Fake Store Flutter App", role: "Solo practice project", link: "github.com/kidusk12/fake_Store",
       bullets: [
         "Built a Flutter shopping app on the Fake Store API using Riverpod, go_router and clean architecture.",
-        "Implemented a cart with local persistence, product search, category filters, and loading, empty and error states.",
+        "Implemented cart persistence, product search, category filters, and loading, empty and error states.",
       ] },
   ],
-  education: "American College of Technology, Addis Ababa: BSc Computer Science (3rd year), expected graduation June 2028",
-  training: [
-    "INSA Cyber Talent Center: Summer Camp, Development track",
-    "Leadership role, Betel St. Michael Church, Addis Ababa, Ethiopia",
-  ],
+  education: "American College of Technology, Addis Ababa | BSc Computer Science (3rd year)",
+  training: ["INSA Cyber Talent Center | Summer Camp, Development track"],
   languages: "Amharic (fluent), English (fluent)",
 };

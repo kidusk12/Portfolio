@@ -33,7 +33,7 @@ export default function Resume() {
         ))}
         <h2>Education</h2>
         <p>{r.education}</p>
-        <h2>Training &amp; Leadership</h2>
+        <h2>Training</h2>
         <ul>{r.training.map((t) => <li key={t}>{t}</li>)}</ul>
         <h2>Languages</h2>
         <p>{r.languages}</p>
